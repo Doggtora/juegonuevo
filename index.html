@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Casino</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#12001f;
+    color:white;
+}
+
+header{
+    background:black;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid gold;
+}
+
+header h1{
+    color:gold;
+    font-size:45px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.game{
+    background:#24003a;
+    border:3px solid gold;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 15px gold;
+}
+
+button{
+    background:gold;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#ffd700;
+}
+
+.slot{
+    font-size:50px;
+    margin:20px;
+}
+
+.result{
+    margin-top:10px;
+    font-size:20px;
+    color:#00ff99;
+}
+
+.roulette-number{
+    font-size:60px;
+    margin:20px;
+}
+
+.dice{
+    font-size:70px;
+    margin:20px;
+}
+
+.card{
+    font-size:60px;
+    margin:20px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#999;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎰 GOLDEN CASINO 🎰</h1>
+<p>Casino online de prueba</p>
+</header>
+
+<div class="container">
+
+<!-- TRAGAMONEDAS -->
+<div class="game">
+<h2>🎰 Tragamonedas</h2>
+<div class="slot" id="slot">🍒 🍋 💎</div>
+<button onclick="spinSlot()">Girar</button>
+<div class="result" id="slotResult"></div>
+</div>
+
+<!-- RULETA -->
+<div class="game">
+<h2>🎡 Ruleta</h2>
+<div class="roulette-number" id="roulette">0</div>
+<button onclick="spinRoulette()">Girar Ruleta</button>
+<div class="result" id="rouletteResult"></div>
+</div>
+
+<!-- DADOS -->
+<div class="game">
+<h2>🎲 Dados</h2>
+<div class="dice" id="dice">⚀</div>
+<button onclick="rollDice()">Lanzar</button>
+<div class="result" id="diceResult"></div>
+</div>
+
+<!-- BLACKJACK SIMPLE -->
+<div class="game">
+<h2>🃏 BlackJack</h2>
+<div class="card" id="blackjack">🂡</div>
+<button onclick="playBlackjack()">Robar Carta</button>
+<div class="result" id="blackjackResult"></div>
+</div>
+
+<!-- LUCKY 7 -->
+<div class="game">
+<h2>7️⃣ Lucky Seven</h2>
+<div class="slot" id="seven">7️⃣ 7️⃣ 7️⃣</div>
+<button onclick="luckySeven()">Jugar</button>
+<div class="result" id="sevenResult"></div>
+</div>
+
+<!-- JACKPOT -->
+<div class="game">
+<h2>💰 Jackpot</h2>
+<div class="slot" id="jackpot">💎 💎 💎</div>
+<button onclick="jackpotGame()">Probar Suerte</button>
+<div class="result" id="jackpotResult"></div>
+</div>
+
+</div>
+
+<footer>
+© 2026 Golden Casino
+</footer>
+
+<script>
+
+const symbols=["🍒","🍋","💎","7️⃣","🔔","🍀"];
+
+function spinSlot(){
+    let a=symbols[Math.floor(Math.random()*symbols.length)];
+    let b=symbols[Math.floor(Math.random()*symbols.length)];
+    let c=symbols[Math.floor(Math.random()*symbols.length)];
+
+    document.getElementById("slot").innerHTML=`${a} ${b} ${c}`;
+
+    if(a===b && b===c){
+        document.getElementById("slotResult").innerHTML="🎉 GANASTE 🎉";
+    }else{
+        document.getElementById("slotResult").innerHTML="😢 Intenta otra vez";
+    }
+}
+
+function spinRoulette(){
+    let number=Math.floor(Math.random()*37);
+    document.getElementById("roulette").innerHTML=number;
+
+    if(number===7){
+        document.getElementById("rouletteResult").innerHTML="🔥 Número ganador";
+    }else{
+        document.getElementById("rouletteResult").innerHTML="Seguí jugando";
+    }
+}
+
+function rollDice(){
+    let diceFaces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+    let roll=Math.floor(Math.random()*6);
+
+    document.getElementById("dice").innerHTML=diceFaces[roll];
+
+    if(roll===5){
+        document.getElementById("diceResult").innerHTML="🎉 Sacaste 6";
+    }else{
+        document.getElementById("diceResult").innerHTML="Probá otra vez";
+    }
+}
+
+function playBlackjack(){
+    let value=Math.floor(Math.random()*11)+1;
+
+    document.getElementById("blackjack").innerHTML=value;
+
+    if(value===10 || value===11){
+        document.getElementById("blackjackResult").innerHTML="🃏 BlackJack";
+    }else{
+        document.getElementById("blackjackResult").innerHTML="Carta: "+value;
+    }
+}
+
+function luckySeven(){
+    let chance=Math.floor(Math.random()*5);
+
+    if(chance===1){
+        document.getElementById("seven").innerHTML="7️⃣ 7️⃣ 7️⃣";
+        document.getElementById("sevenResult").innerHTML="💰 PREMIO MAYOR";
+    }else{
+        document.getElementById("seven").innerHTML="🍒 7️⃣ 🍋";
+        document.getElementById("sevenResult").innerHTML="😢 Perdiste";
+    }
+}
+
+function jackpotGame(){
+    let chance=Math.floor(Math.random()*10);
+
+    if(chance===5){
+        document.getElementById("jackpot").innerHTML="💎 💎 💎";
+        document.getElementById("jackpotResult").innerHTML="🔥 JACKPOT 🔥";
+    }else{
+        document.getElementById("jackpot").innerHTML="🍋 🍒 💎";
+        document.getElementById("jackpotResult").innerHTML="Intentá nuevamente";
+    }
+}
+
+</script>
+
+</body>
+</html>
